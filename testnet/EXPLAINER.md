@@ -45,6 +45,9 @@ page show live estimates for each step.
 5. **A public report**, criterion by criterion, with the evidence. Only if the testnet passes do the Sedra team and
    this project talk about a mainnet plan.
 
+Every 12 hours (00:00 and 12:00 UTC) the status page publishes a short report in plain words on what happened:
+<https://testnet.puddlepool.com/reports/>.
+
 **The old Go node (`old-go`)** runs Sedra's current software, never upgraded. It should follow the chain until the
 first merged-mined block and then stop. That shows what happens to any node that does not upgrade.
 

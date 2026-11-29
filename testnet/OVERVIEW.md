@@ -56,7 +56,11 @@ blocks, as on mainnet).
    merged-mined block's nonce is the first 8 bytes of its parent's hash). Native/merged classification of ZKas blocks
    is **not yet checked** on real blocks (none exist yet). *Update 2026-11-26:* the merged direction was seen in the
    rehearsal of 2026-11-25; the native direction is untested, as no native ZKas miner exists ([REHEARSAL.md](REHEARSAL.md) 2.8).
-   It is not a full explorer: no transactions or addresses.
+   It is not a full explorer: no transactions or addresses. *Added 2026-11-29:* it also writes a **12-hour report**
+   in plain words at 00:00 and 12:00 UTC (https://testnet.puddlepool.com/reports/, with JSON): what happened, blocks
+   native and merged-mined, nodes, the pool's accepted and rejected shares and found blocks, and the criteria as
+   "waiting / looks fine so far / problem seen", never a verdict. Back-filled from the chain start. Nothing is posted
+   to GitHub automatically.
 
 **Do we need miners?** Yes, of two kinds.
 - *Native (CPU) miners* from day one. Without them there are no blocks at all. The operator's seed node mines at
