@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Running since Fri 2026-11-27 10:00 UTC** (chain started from genesis on time, ([start report](../updates/2026-11-27-testnet-chain-started.md))). Node release `0.2.0-testnet.1` published as a [pre-release](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0-testnet.1) 2026-11-25, after a rehearsal on the real hosts the same day ([REHEARSAL.md](REHEARSAL.md)). The Sedra team agreed in writing on 2026-11-24 (Q51, D1); chain started **Fri 2026-11-27 10:00 UTC**, so merged mining switches on about **Tue 2026-12-01**, the start day the Sedra team announced on 2026-11-26 (confirmed on [#13](https://github.com/necatgit/sedra-project/issues/13#issuecomment-7192048626)) (D4) |
+| Status | **Running since Fri 2026-11-27 10:00 UTC** (chain started from genesis on time, ([start report](../updates/2026-11-27-testnet-chain-started.md))). **Merged mining active since Tue 2026-12-01** (activation DAA 345,600 at 08:56:26 UTC, first merged-mined block 09:30:53 UTC, old Go node stopped there; criteria 1, 2, 3 met, criterion 8's two weeks run to 12-15 at the earliest; [activation post](../updates/2026-12-01-testnet-activation.md)). Node release `0.2.0-testnet.1` published as a [pre-release](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0-testnet.1) 2026-11-25, after a rehearsal on the real hosts the same day ([REHEARSAL.md](REHEARSAL.md)). The Sedra team agreed in writing on 2026-11-24 (Q51, D1); chain started **Fri 2026-11-27 10:00 UTC**, so merged mining switches on about **Tue 2026-12-01**, the start day the Sedra team announced on 2026-11-26 (confirmed on [#13](https://github.com/necatgit/sedra-project/issues/13#issuecomment-7192048626)) (D4) |
 | For | The Sedra team, node runners, miners, pool operators, exchanges and wallet users, and anyone who wants to understand the test before reading the details |
 | Details | [GUIDE.md](GUIDE.md) (participants), [RUNBOOK.md](RUNBOOK.md) (operator), [SIP-0003](../proposals/SIP-0003-public-testnet.md) (why and pass criteria), [SIP-0001](../proposals/SIP-0001-merged-mining.md) (the rules tested) |
 
@@ -150,7 +150,7 @@ Dates follow from the chain start on 2026-11-27 10:00 UTC (D4; *changed 2026-11-
 | 10. Ban start (DAA 172,800, about day 2, about 11-29) | From here, a Sedra block whose own coinbase carries an `SDM1` commitment is invalid on upgraded nodes. Nec tests it once just before and once just after (criterion 1) |
 | 11. Prepare merged mining | Kaspa miners set up: Kaspa testnet-10 address, Sedra testnet address, pool login (GUIDE §7) |
 
-### Activation (DAA 345,600, about day 4: about 2026-12-01 10:00 UTC)
+### Activation (DAA 345,600, about day 4: about 2026-12-01 10:00 UTC; *2026-12-01:* reached 08:56:26 UTC, [activation post](../updates/2026-12-01-testnet-activation.md))
 
 | Step | What to watch |
 |---|---|

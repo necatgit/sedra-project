@@ -21,7 +21,7 @@ value and never will.** Never use a mainnet wallet, key or address on the testne
 | Block rate, rewards, finality | as on mainnet (1 block per second, finality depth 86,400) |
 | Parent chain for merged mining | Kaspa testnet-10 (`kaspatest:` addresses) |
 | Seed nodes | `puddlepool.com:22211` (seed1) and `62.83.121.25:22211` (seed2); no DNS seeders, you add them with `--addpeer`. *2026-11-27, corrected the same day:* seed1 is `puddlepool.com:22211` and the pool `stratum+tcp://puddlepool.com:15555`; an earlier note here said seed1 would not be published and the pool address would follow later |
-| Merged-mining activation | DAA score **345,600** (about 4 days after the chain start: about 2026-12-01 10:00 UTC; *2026-11-27:* the first half hour ran faster than 1 block/s, so now about 09:00 UTC, live estimate on the status page), built into the release |
+| Merged-mining activation | DAA score **345,600** (about 4 days after the chain start: about 2026-12-01 10:00 UTC; *2026-11-27:* the first half hour ran faster than 1 block/s, so now about 09:00 UTC, live estimate on the status page; *2026-12-01:* reached at 08:56:26 UTC, first merged-mined block 09:30:53 UTC, [activation post](../updates/2026-12-01-testnet-activation.md)), built into the release |
 | Self-parent ban start | DAA score **172,800** = activation - 172,800 (about 2 days after the chain start: about 2026-11-29) |
 | Node release | sedra-rusty [`sedra-v0.2.0-testnet.1`](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0-testnet.1) (pre-release, published 2026-11-25) |
 
@@ -166,6 +166,10 @@ is low because only seed1's CPU miner mines that chain, so a fast GPU sends hund
 per second at 500 MH/s, **Inferred** from the numbers, not tried). Once merged mining raises Sedra's difficulty after
 activation this should settle by itself (**Inferred**). Evidence:
 [research/archive/2026-11-27-0013-pool-share-difficulty-raw.md](../research/archive/2026-11-27-0013-pool-share-difficulty-raw.md).
+*Update 2026-12-01:* merged mining has been active since today, but this note **still applies**. Sedra's difficulty
+has not risen yet: at 09:30 UTC the pool gave a CPU test miner a share difficulty of 0.00044. And seed1 was briefly
+overloaded at 09:47 to 09:55 UTC ([activation post](../updates/2026-12-01-testnet-activation.md)). It will be lifted
+with a dated note.
 
 The pool credits Kaspa testnet coins to the first address and Sedra
 testnet coins to the second. Without the `a=` part your Sedra share is not paid to you.
