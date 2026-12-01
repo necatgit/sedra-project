@@ -22,11 +22,15 @@ Kaspa miner's work can count for a Sedra block too, without extra hashing: the p
 Kaspa block it is working on, and when the work is good enough for Sedra, that Kaspa header is the proof. ZKas is
 already merge-mined with Kaspa this way, so one share could count for up to three coins: KAS, SDR and ZKas. Each chain
 checks the share against its own target, so the share does not have to be a Kaspa block. How often one share counts for
-more than one coin depends on how hard each target is. On mainnet Kaspa's target is far harder than Sedra's, so most
-merged-mined Sedra blocks would come from shares that are not Kaspa blocks. On this testnet, Kaspa testnet-10 and Sedra
-testnet have about the same difficulty (both about 1 million on 2026-12-01), so most merged-mined Sedra blocks here are
-Kaspa blocks too. *Corrected 2026-12-01: an earlier version said that most merged-mined blocks come from shares that
-are not Kaspa blocks; that holds for mainnet, not for this testnet.*
+more than one coin depends on how hard each target is: which target a share meets depends on the pool's share
+difficulty and on each network's difficulty, so the mix changes with the miners and over time. On mainnet Kaspa's
+target is far harder than Sedra's, so most merged-mined Sedra blocks would come from shares that are not Kaspa blocks.
+On this testnet, from 14:36 to 16:29 UTC on 2026-12-01, with the operator's own test miner the only miner at the pool,
+526 of 2,540 merged-mined Sedra blocks (21%) were Kaspa blocks too; of 684 Kaspa blocks, 526 (77%) also gave a Sedra
+block and 324 (47%) a ZKas block. The status page shows the current numbers. *Corrected 2026-12-01: an earlier version
+said that most merged-mined blocks come from shares that are not Kaspa blocks. Corrected again 2026-12-01 (16:40 UTC):
+the first correction said that most merged-mined Sedra blocks on this testnet are Kaspa blocks too. That was seen with
+the activation-check miner (until 09:49 UTC) and did not hold with the operator's test miner, as measured above.*
 
 Sedra gains the hashrate of every Kaspa miner whose pool chooses to merge-mine it. How much that is depends on how many
 pools take part; at first it is one. Merged mining does not make Sedra "secured by Kaspa" as such: Sedra is as strong
