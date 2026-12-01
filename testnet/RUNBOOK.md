@@ -89,6 +89,14 @@ independent; a second location is better.
     its token and at-rest secret in the pool's secrets file; `walletPassword` of the ZKas entry is that token.
   - ZKas payouts (zkas-walletd, REST) on the test chain: **Unknown** whether they work; tried if cheap, otherwise
     "not shown" in the report (criterion 9).
+- **Sedra aux pool entry (fixed 2026-12-01).** The config template lists the Sedra aux pool as its own pool with
+  `parentPoolId` inside its `extra` object. Miningcore before `0609e26d` did not recognise that as an aux pool: no
+  share copies, each Sedra block credited to its finder, nothing held for miners without a Sedra address. Use
+  Miningcore `0609e26d` or later (GUIDE §7 has the public correction).
+- **Aux address registration (optional, 2026-12-01).** `"auxAddressRegistration": { "enabled": true }` in the parent
+  pool's `extra` lets miners link aux addresses with a signed message instead of the password (Miningcore
+  `doc/ADMIN_GUIDE.md` §3.2d). The endpoints are on the pool API, so they reach miners only if that API is public;
+  on PuddlePool's testnet pool it is not.
 - **No mainnet cross-checks.** Miningcore cross-checks block rewards against `api.kaspa.org` (KAS) and
   `api.sedracoin.com` (SDR) by default, both mainnet. Set `extra.rewardCrossCheckUrl` to `"off"` on the parent pool.
   The synthesized Sedra aux pool does not inherit that setting (`Program.cs` `ValidateConfig` @ `1a72553a`), so the

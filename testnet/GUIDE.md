@@ -175,7 +175,20 @@ with a dated note.
 blocks keep coming when nobody else mines. Its shares and blocks are ours, not another participant's.
 
 The pool credits Kaspa testnet coins to the first address and Sedra
-testnet coins to the second. Without the `a=` part your Sedra share is not paid to you.
+testnet coins to the second. Without the `a=` part your Sedra share is not paid to you: the pool holds it for your
+Kaspa address.
+
+*Corrected 2026-12-01:* until 15:57 UTC the pool credited each merged Sedra block to the address that found it instead
+of sharing it among the miners by their shares (a pool configuration bug, fixed in Miningcore `0609e26d`). From then on
+Sedra credits are shared like Kaspa's. Every Sedra block before the fix was found by the operator's own miner
+(**Inferred** from the pool's block table), so no other participant lost a share.
+
+*Added 2026-12-01:* **aux addresses and short password fields.** On PuddlePool's main pools a miner will be able to
+mine with only the parent address and link the aux addresses once on the website, proving ownership with a signed
+message from the parent address's wallet (it is not switched on there yet). The testnet pool has this too, but its
+website part is not public, so here put the addresses in the login as shown above. If your miner cuts the password
+field so the Sedra address does not fit, ask on [#13](https://github.com/necatgit/sedra-project/issues/13): the
+operator can link it for you.
 
 **ZKas as well (since 2026-11-25).** The testnet pool also merges a private ZKas test chain (for the pool only; it
 is not a public ZKas network, and its coins have no value either). To have ZKas test credits recorded for you, add a
