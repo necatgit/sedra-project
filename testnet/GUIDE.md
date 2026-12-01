@@ -171,6 +171,9 @@ has not risen yet: at 09:30 UTC the pool gave a CPU test miner a share difficult
 overloaded at 09:47 to 09:55 UTC ([activation post](../updates/2026-12-01-testnet-activation.md)). It will be lifted
 with a dated note.
 
+*Added 2026-12-01:* from 14:36 UTC the operator runs one small CPU miner at the pool (worker `.operator`), so merged-mined
+blocks keep coming when nobody else mines. Its shares and blocks are ours, not another participant's.
+
 The pool credits Kaspa testnet coins to the first address and Sedra
 testnet coins to the second. Without the `a=` part your Sedra share is not paid to you.
 

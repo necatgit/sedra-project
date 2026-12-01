@@ -174,6 +174,11 @@ journalctl -u sedra-testnet-monitor --since yesterday | grep ALERT
 Post the day's numbers as a comment on #13 (blocks native and merged, share per tag, node availability, agreement,
 alerts and what they were). Answer reports. Bad news is posted like good news.
 
+*Added 2026-12-01:* the operator test miner `sedra-testnet-opminer.service` runs on the Kaspa testnet-10 host (VM 206):
+a single-threaded CPU stratum miner, worker `.operator`, to the pool's own testnet addresses, `Nice=19`,
+`CPUQuota=100%`, `MemoryMax=64M`, restarted every 24 h. It keeps merged-mined blocks coming when no one else mines.
+In the daily numbers, count its shares and blocks separately; it never counts for criterion 7.
+
 ### 4.2 Alerts and what they mean
 
 | Alert | Meaning | Action |

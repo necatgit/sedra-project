@@ -78,6 +78,9 @@ blocks, as on mainnet).
 - *One Kaspa testnet-10 node* for the pool (upstream Kaspa software).
 - *Nodes run by outsiders:* not required for the chain to work, but criterion 7 asks for at least one participant
   outside this project.
+- *One operator test miner at the pool* (*added 2026-12-01:* since 14:36 UTC, a single-threaded CPU miner on the Kaspa
+  testnet-10 host, worker `.operator`, paying to the pool's own testnet addresses), so that merged-mined blocks keep
+  coming when nobody else mines. It is ours: it never counts as an outside participant (criterion 7).
 
 **Do we need a pool?** Yes, one testnet pool for merged mining (Miningcore, separate from any production pool, own
 database and wallets). It pays Kaspa testnet coins and Sedra testnet coins (criterion 5). Other pools may join.

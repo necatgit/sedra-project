@@ -79,7 +79,9 @@ Overall: PASSED / NOT PASSED. One sentence why.
 
 ## 5. Pool payouts, per-miner addresses
 
-- Test miners: N, each with its own `kaspatest:` and `a=sedratest:` address.
+- Test miners: N, each with its own `kaspatest:` and `a=sedratest:` address. List the operator's own miners
+  separately (workers `.operator`, running since 2026-12-01, and `.actcheck`, the activation check's miner; both pay to
+  the pool's own addresses). They never count as outside participants for criterion 7.
 - Sedra payouts: transaction IDs, amounts, matching the pool's PPLNS accounting; Kaspa TN10 payouts: same.
 - A login without `a=`: what happened to its Sedra share (expected: unclaimed, not paid to someone else).
 - Evidence:
