@@ -59,7 +59,7 @@ Not used for any of it: the public mainnet Rust node itself (VM 204 only hosts t
 
 - seed1: the verified release `kaspad` (`sha256sum -c` OK, `0.2.0-testnet.1 … 24511407f157`) as
   `sedra-testnet-seed1.service`: P2P 0.0.0.0:22211, gRPC 127.0.0.1:22210, `--externalip` from the home DynDNS name (as
-  the mainnet node does), `--addpeer` seed2, `Nice=10`, idle IO class, `MemoryMax=4G`. Connected to seed2 at once.
+  the mainnet node does), `--addpeer` seed2, `Nice=10`, idle IO class, `MemoryMax=4G` (*2026-12-01:* raised to 6G at 10:13 UTC with `systemctl set-property` and no restart, after seed1 hit the 4G limit during the overload at 09:47-09:55 UTC; [activation post](../updates/2026-12-01-testnet-activation.md)). Connected to seed2 at once.
   **Verified** (log: "P2P Connected to outgoing peer … :22211").
 - old-go: unchanged Go `sedrad` v2.0.0 `--testnet` as `sedra-testnet-oldgo.service`, P2P and RPC on localhost
   (22231/22230), dialling seed1, `MemoryMax=3G`. Go sedrad needs a writable home directory for its default config;

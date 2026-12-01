@@ -71,6 +71,10 @@ What happens next: the fix is being chosen. Options include more memory for the 
 seed1, and paying the native miner to an address no wallet daemon has to keep in sync. This post will get a dated
 note when it is done.
 
+*Update 2026-12-01 10:15 UTC:* seed1's memory limit was raised from 4 GiB to 6 GiB at 10:13 UTC, with no restart.
+In the next 90 seconds it did not hit the limit again and no native block was refused. The faucet wallet's growth is
+not fixed yet, and the "keep hashrate low" request below still applies.
+
 ## Mining now
 
 The pool is open for merged mining: Kaspa testnet-10 miners at `stratum+tcp://puddlepool.com:15555` earn Kaspa
