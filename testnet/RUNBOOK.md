@@ -194,6 +194,12 @@ In the daily numbers, count its shares and blocks separately; it never counts fo
 5,878.64032922 SDR (`9286dddf27efc550933874573dfbf5aff5e76193756841b3274e37183a5da5e2`); the nodes' balances for both addresses equal those
 amounts. It is ours too and never counts for criterion 7.
 
+*Added 2026-12-02:* a third operator miner, `sedra-testnet-noaux.service` (worker `.noaux`, password `x`), mines to
+its own Kaspa address `kaspatest:qr0pdf5tzvursf3c0h0yf8jfmkanqyssrfvt03kc46dpe66tgj6cqw3wq4nq2` **without** a Sedra address. It was paid KAS
+(388.18982067 KAS, `50797777bf06b445f8b7c6a514c58c2b82db04bb4d60384dc8b3c8ac3bd9f48a`) while its Sedra share is held by
+the pool for its Kaspa address (`unclaimed_aux_rewards`, 14,599.44 SDR by 21:40 UTC), as GUIDE §7 says. Ours as well,
+never counted for criterion 7.
+
 ### 4.2 Alerts and what they mean
 
 | Alert | Meaning | Action |
