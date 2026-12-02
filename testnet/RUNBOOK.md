@@ -187,6 +187,13 @@ a single-threaded CPU stratum miner, worker `.operator`, to the pool's own testn
 `CPUQuota=100%`, `MemoryMax=64M`, restarted every 24 h. It keeps merged-mined blocks coming when no one else mines.
 In the daily numbers, count its shares and blocks separately; it never counts for criterion 7.
 
+*Added 2026-12-02:* a second operator miner, `sedra-testnet-testminer.service` (same host and limits, worker
+`.testminer`), mines to its **own** addresses `kaspatest:qqx7c4l0y3smchpunfez8c557v52xra96e0a3a80ggskdfzjt94rq6gsdegr2` and
+`a=sedratest:qqdgng5ljcsqsydcy3eeksn7hxvyddkz5wjtg27xs7hka5q80cwy7409h8ttp`, so that the pool's payouts of both coins can be shown
+(criterion 5). First payouts 2026-12-02 21:30 UTC: 251.41861453 KAS (`ec4b0235c8a95cdc03c52640e7ca892329297f9858ccdbbd6fadcc8c489d3ad9`) and
+5,878.64032922 SDR (`9286dddf27efc550933874573dfbf5aff5e76193756841b3274e37183a5da5e2`); the nodes' balances for both addresses equal those
+amounts. It is ours too and never counts for criterion 7.
+
 ### 4.2 Alerts and what they mean
 
 | Alert | Meaning | Action |
