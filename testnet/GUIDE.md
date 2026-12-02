@@ -193,8 +193,8 @@ operator can link it for you.
 **ZKas as well (since 2026-11-25).** The testnet pool also merges a private ZKas test chain (for the pool only; it
 is not a public ZKas network, and its coins have no value either). To have ZKas test credits recorded for you, add a
 ZKas test address to the **user name**, not the password: user `kaspatest:YOUR_KASPA_TN10_ADDRESS+zkastest:YOUR_ZKAS_TEST_ADDRESS.rig1`.
-A `zkastest:` address in the password is ignored by the pool today. Without one, your share of ZKas blocks goes to
-the pool's own ZKas test address. ZKas test addresses are shielded (they start with `zkastest:p`) and come from
+A `zkastest:` address in the password is ignored by the pool today. Without one, your share of ZKas blocks is held by
+the pool for your Kaspa address (*corrected 2026-12-02*: this said it went to the pool's own ZKas test address). ZKas test addresses are shielded (they start with `zkastest:p`) and come from
 zkas-walletd in testnet mode; since the ZKas test chain is private, most testers leave this out.
 
 A Kaspa testnet-10 address comes from any Kaspa wallet in testnet mode (for example rusty-kaspa's `kaspa-wallet` with
