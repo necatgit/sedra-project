@@ -20,7 +20,7 @@ value and never will.** Never use a mainnet wallet, key or address on the testne
 | Genesis hash | `f896a3034873be1739fc4359236899fd3d65d2bc94f9780df0d0da3eb1cc4370` |
 | Block rate, rewards, finality | as on mainnet (1 block per second, finality depth 86,400) |
 | Parent chain for merged mining | Kaspa testnet-10 (`kaspatest:` addresses) |
-| Seed nodes | `puddlepool.com:22211` (seed1) and `62.83.121.25:22211` (seed2); no DNS seeders, you add them with `--addpeer`. *2026-11-27, corrected the same day:* seed1 is `puddlepool.com:22211` and the pool `stratum+tcp://puddlepool.com:15555`; an earlier note here said seed1 would not be published and the pool address would follow later |
+| Seed nodes | `puddlepool.com:22211` (seed1) and `62.83.121.25:22211` (seed2); no DNS seeders, you add them with `--addpeer` (by IP address, section 4). *2026-11-27, corrected the same day:* seed1 is `puddlepool.com:22211` and the pool `stratum+tcp://puddlepool.com:15555`; an earlier note here said seed1 would not be published and the pool address would follow later |
 | Merged-mining activation | DAA score **345,600** (about 4 days after the chain start: about 2026-12-01 10:00 UTC; *2026-11-27:* the first half hour ran faster than 1 block/s, so now about 09:00 UTC, live estimate on the status page; *2026-12-01:* reached at 08:56:26 UTC, first merged-mined block 09:30:53 UTC, [activation post](../updates/2026-12-01-testnet-activation.md)), built into the release |
 | Self-parent ban start | DAA score **172,800** = activation - 172,800 (about 2 days after the chain start: about 2026-11-29) |
 | Node release | sedra-rusty [`sedra-v0.2.0-testnet.1`](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0-testnet.1) (pre-release, published 2026-11-25) |
@@ -87,11 +87,15 @@ mainnet use a mainnet release (`sedra-v0.1.1`).
 ## 4. Run a node
 
 ```
+SEED1=$(getent ahostsv4 puddlepool.com | awk 'NR==1{print $1}')
 ./kaspad --testnet --utxoindex --disable-upnp --nodnsseed \
   --appdir=$HOME/sedra-testnet --rpclisten=127.0.0.1:22210 \
-  --addpeer=puddlepool.com:22211 --addpeer=62.83.121.25:22211 --yes
+  --addpeer=$SEED1:22211 --addpeer=62.83.121.25:22211 --yes
 ```
 
+- `--addpeer` takes an IP address only, not a host name; the first line looks up seed1's address. (*Corrected
+  2026-12-04:* the command here used `--addpeer=puddlepool.com:22211`, which the node refuses with
+  `invalid IP address syntax`; found by the fresh-node check for SIP-0003 criterion 4.)
 - `--appdir` keeps testnet data apart from anything else you run.
 - `--utxoindex` is needed for the wallet.
 - If your machine is reachable from the internet, open TCP 22211 so others can connect to you. Never open 22210.
