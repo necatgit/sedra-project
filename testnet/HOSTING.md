@@ -207,7 +207,7 @@ for SIP-0002, or not at all) is reviewed after the testnet report and decided we
 Nec (Claude never creates accounts, pays or enters payment data):
 1. Sign up at the chosen provider and order the plan above with the 12-month term. Choose the image **Ubuntu 24.04
    LTS** (or 26.04 if offered; sedra-archive runs 26.04). Location: an EU data centre outside the home country.
-2. Add Claude's SSH public key in the order form or the control panel, the same way as for sedra-dev and
+2. Add Claude's SSH public key in the order form or the control panel, the same way as for sedra-rusty and
    sedra-archive (a dedicated key for this host; Claude creates it and sends you the public half when you say go).
 3. Note the server's IPv4 address and say "the box is up". Disable automatic renewal later if you do not want the
    second year.

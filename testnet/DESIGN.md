@@ -84,7 +84,7 @@ proof (M10 step 5b).
 - One testnet Miningcore instance, separate database, separate host role from production, stratum on its own port,
   payouts on for both coins (Sedra via `sedrawallet --testnet`; Kaspa TN10 payout path to be checked in Miningcore,
   no code change planned; anything needed there is asked first).
-- Where these run is Nec's decision (sedra-dev alone is one host, which SIP-0003 §6 warns about).
+- Where these run is Nec's decision (sedra-dev, now sedra-rusty, alone is one host, which SIP-0003 §6 warns about).
 
 ### 3.4 Tools in sedra-rusty `contrib/testnet/` (G6, G7, G9, G11)
 
@@ -111,7 +111,7 @@ criterion, each with its measurement and evidence slot), and an issue template f
    rules of sedra-rusty; `main` differs from `dev` only in two documentation lines).
 2. Where the infrastructure runs stays open in the runbook and is chosen at launch (*decided 2026-11-24*,
    [HOSTING.md](HOSTING.md)).
-3. Private dry run on sedra-dev: yes, loopback only, own ports and data directory, `MemoryMax`, with a local Kaspa
+3. Private dry run on sedra-dev (now sedra-rusty): yes, loopback only, own ports and data directory, `MemoryMax`, with a local Kaspa
    chain instead of a synced TN10 node.
 
 ## 5. What was built and what the dry run found
