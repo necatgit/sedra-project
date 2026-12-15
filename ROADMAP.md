@@ -75,6 +75,6 @@ Step 2: the merged-mining hard fork.
 
 - [ ] Announce the activation point, agreed jointly with the Sedra team, with notice as short as the operators can safely upgrade (#15; decided 2026-11-09, Q33)
 - [ ] Release with checksums and build instructions (#16)
-- [ ] Mainnet upgrade guide: moving from the Go node (`sedrad` 2.0.0) to the Rust node, with a section each for node runners (including seeders), pools, exchanges and explorers, and wallet users; built from the testnet [participant guide](testnet/GUIDE.md) and [runbook](testnet/RUNBOOK.md), written after the testnet report and published before the activation is announced (added 2026-12-15)
+- [ ] Mainnet upgrade guide: moving from the Go node (`sedrad` 2.0.0) to the Rust node, with a section each for node runners (including seeders), pools, exchanges and explorers, and wallet users; built from the testnet [participant guide](testnet/GUIDE.md) and [runbook](testnet/RUNBOOK.md), written after the testnet report and published before the activation is announced (#31; added 2026-12-15)
 - [ ] Track upgrade status of pools, exchanges and explorers publicly (#17)
 - [ ] Activation and follow-up (#18)
