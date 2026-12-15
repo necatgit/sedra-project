@@ -130,7 +130,7 @@ Not used for any of it: the public mainnet Rust node itself (VM 204 only hosts t
   on VM 206 (8082), Go sedrawallet `--testnet` against seed1 (8182), zkas-walletd `--network testnet` against the ZKas
   node (8501, sha256 `116e056e…`). The Go wallets take their password on the command line, so it is visible in the
   process list of VM 204 (test keys only). *2026-12-15:* the Go wallet daemons ignore that password (it is sent with each
-  signing request), so it was removed from the pool and faucet units; the Kaspa wallet daemon's `MemoryMax` went from
+  signing request), so it was removed from the pool and faucet units on the hosts and from the kit units (sedra-rusty `9c61901`); the Kaspa wallet daemon's `MemoryMax` went from
   512M to 2G on 2026-12-14 (pool wallet with ~300,000 coinbase outputs), in the kit units since 2026-12-15.
 - Two config fixes found while starting it (RUNBOOK 2.1): the pool's ZKas address must be a shielded one, and the
   default reward cross-checks against the mainnet explorers are switched off. Template and units with both fixes:
