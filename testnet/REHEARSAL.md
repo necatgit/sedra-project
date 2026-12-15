@@ -121,14 +121,17 @@ Not used for any of it: the public mainnet Rust node itself (VM 204 only hosts t
 ### 2.8 Testnet pool on VM 204 (2026-11-25)
 
 - Miningcore branch `sedra-merged-mining` `1a72553a`, built on VM 204 (.NET 10, `-p:DisableGitVersionTask=true` because
-  the source copy has no `.git`); service `sedra-testnet-pool` as `sedratn`, `Nice=10`, `MemoryMax=2G`, API on
+  the source copy has no `.git`); service `sedra-testnet-pool` as `sedratn`, `Nice=10`, `MemoryMax=2G` (*2026-12-14:* raised to 4G after out-of-memory
+  errors in the block classifier; in the kit units since 2026-12-15), API on
   127.0.0.1:4100, stratum 15555 (LAN only: no router forward until launch). Own Postgres role and database
   `miningcore_testnet`. The filled config and all wallet secrets are in `/data/testnet/pool/secrets/` (mode 700,
   `sedratn`), not in any repository.
 - Wallet daemons, all `127.0.0.1`, new testnet-only keys: Go kaspawallet v0.12.23 `--testnet` against the Kaspa node
   on VM 206 (8082), Go sedrawallet `--testnet` against seed1 (8182), zkas-walletd `--network testnet` against the ZKas
   node (8501, sha256 `116e056e…`). The Go wallets take their password on the command line, so it is visible in the
-  process list of VM 204 (test keys only).
+  process list of VM 204 (test keys only). *2026-12-15:* the Go wallet daemons ignore that password (it is sent with each
+  signing request), so it was removed from the pool and faucet units; the Kaspa wallet daemon's `MemoryMax` went from
+  512M to 2G on 2026-12-14 (pool wallet with ~300,000 coinbase outputs), in the kit units since 2026-12-15.
 - Two config fixes found while starting it (RUNBOOK 2.1): the pool's ZKas address must be a shielded one, and the
   default reward cross-checks against the mainnet explorers are switched off. Template and units with both fixes:
   sedra-rusty `testnet-kit` `9273fc7e`.
