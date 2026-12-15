@@ -2,7 +2,7 @@
 
 How long each step took from the start of the project, and how much AI work went into it. Regenerated with `python tools/update_timeline.py <transcripts>`; see the notes at the end for what the numbers mean.
 
-**Project start:** 2026-11-05 07:19 UTC (first message of the session in which the project began). **Last update:** 2026-12-15 13:21 UTC.
+**Project start:** 2026-11-05 07:19 UTC (first message of the session in which the project began). **Last update:** 2026-12-15 14:18 UTC.
 
 ## Milestones and closed issues
 
@@ -26,7 +26,8 @@ How long each step took from the start of the project, and how much AI work went
 | 2026-11-10 18:53 | 131 h 34 min | #5 Effort and timeline estimate | 0 | 0 k / 0 k |
 | 2026-11-14 10:47 | 219 h 28 min | #28 M9: Seven-day soak next to Go nodes | 0 | 0 k / 0 k |
 | 2026-11-16 08:30 | 265 h 11 min | #29 Security back-ports from later rusty-kaspa releases (Q31) | 0 | 0 k / 0 k |
-| 2026-11-25 13:46 | 486 h 27 min | #7 Contact the Sedra owner | 0 | 0 k / 0 k |
+| 2026-11-25 13:46 | 486 h 27 min | #7 Contact the Sedra owner | 1248 | 4,904 k / 888 k |
+| (open) | 966 h 59 min | work since the last closed issue | 1070 | 4,116 k / 689 k |
 
 A phase counts **all** AI work between two closed issues, not only the issue in that row. For example, the first row includes the project setup (repository, rules, identity), and the M2 row includes setting up the test VM, the build fix for GCC 15 and the coverage measurement. Several issues closed in the same minute share one phase; their AI effort is counted on the first of them.
 
@@ -34,15 +35,34 @@ A phase counts **all** AI work between two closed issues, not only the issue in 
 
 | Day (UTC) | AI calls | Fresh tokens (in / out) | What happened |
 |---|---|---|---|
+| 2026-11-17 | 61 | 205 k / 39 k | - |
+| 2026-11-18 | 86 | 235 k / 73 k | - |
+| 2026-11-19 | 107 | 413 k / 113 k | - |
+| 2026-11-20 | 135 | 932 k / 100 k | [testnet-kit](updates/2026-11-20-testnet-kit.md) |
+| 2026-11-21 | 55 | 484 k / 35 k | - |
+| 2026-11-23 | 5 | 256 k / 3 k | - |
+| 2026-11-24 | 396 | 1,404 k / 241 k | - |
+| 2026-11-25 | 510 | 1,165 k / 362 k | [testnet-release](updates/2026-11-25-testnet-release.md) |
+| 2026-11-26 | 250 | 641 k / 155 k | - |
+| 2026-11-27 | 241 | 574 k / 151 k | [testnet-chain-started](updates/2026-11-27-testnet-chain-started.md) |
+| 2026-11-28 | 6 | 220 k / 2 k | - |
+| 2026-11-29 | 66 | 356 k / 35 k | - |
+| 2026-11-30 | 16 | 50 k / 6 k | - |
+| 2026-12-01 | 105 | 337 k / 66 k | [testnet-activation](updates/2026-12-01-testnet-activation.md) |
+| 2026-12-02 | 43 | 118 k / 20 k | - |
+| 2026-12-04 | 62 | 394 k / 35 k | - |
+| 2026-12-05 | 25 | 192 k / 18 k | - |
+| 2026-12-14 | 68 | 667 k / 56 k | - |
+| 2026-12-15 | 81 | 377 k / 65 k | [testnet-report](updates/2026-12-15-testnet-report.md) |
 
 ## AI usage in total
 
 | | Tokens |
 |---|---|
-| Model calls | 0 (of which 0 by research agents) |
-| Fresh input (new text read: messages, files, command output) | 0 |
-| Output (text and code written by the AI) | 0 |
-| Re-read from cache (the conversation so far, read again on every call) | 0 |
+| Model calls | 2,318 (of which 179 by research agents) |
+| Fresh input (new text read: messages, files, command output) | 9,019,630 |
+| Output (text and code written by the AI) | 1,576,524 |
+| Re-read from cache (the conversation so far, read again on every call) | 465,764,506 |
 
 ## Notes
 
