@@ -2,7 +2,7 @@
 
 How long each step took from the start of the project, and how much AI work went into it. Regenerated with `python tools/update_timeline.py <transcripts>`; see the notes at the end for what the numbers mean.
 
-**Project start:** 2026-11-05 07:19 UTC (first message of the session in which the project began). **Last update:** 2026-12-15 23:15 UTC.
+**Project start:** 2026-11-05 07:19 UTC (first message of the session in which the project began). **Last update:** 2026-12-15 23:22 UTC.
 
 ## Milestones and closed issues
 
@@ -27,7 +27,7 @@ How long each step took from the start of the project, and how much AI work went
 | 2026-11-14 10:47 | 219 h 28 min | #28 M9: Seven-day soak next to Go nodes | 0 | 0 k / 0 k |
 | 2026-11-16 08:30 | 265 h 11 min | #29 Security back-ports from later rusty-kaspa releases (Q31) | 0 | 0 k / 0 k |
 | 2026-11-25 13:46 | 486 h 27 min | #7 Contact the Sedra owner | 1248 | 4,904 k / 888 k |
-| (open) | 975 h 56 min | work since the last closed issue | 1156 | 4,646 k / 754 k |
+| (open) | 976 h 03 min | work since the last closed issue | 1168 | 4,660 k / 763 k |
 
 A phase counts **all** AI work between two closed issues, not only the issue in that row. For example, the first row includes the project setup (repository, rules, identity), and the M2 row includes setting up the test VM, the build fix for GCC 15 and the coverage measurement. Several issues closed in the same minute share one phase; their AI effort is counted on the first of them.
 
@@ -53,16 +53,16 @@ A phase counts **all** AI work between two closed issues, not only the issue in 
 | 2026-12-04 | 62 | 394 k / 35 k | - |
 | 2026-12-05 | 25 | 192 k / 18 k | - |
 | 2026-12-14 | 68 | 667 k / 56 k | - |
-| 2026-12-15 | 167 | 907 k / 130 k | [testnet-report](updates/2026-12-15-testnet-report.md) |
+| 2026-12-15 | 179 | 921 k / 138 k | [testnet-report](updates/2026-12-15-testnet-report.md) |
 
 ## AI usage in total
 
 | | Tokens |
 |---|---|
-| Model calls | 2,404 (of which 179 by research agents) |
-| Fresh input (new text read: messages, files, command output) | 9,549,896 |
-| Output (text and code written by the AI) | 1,641,838 |
-| Re-read from cache (the conversation so far, read again on every call) | 482,089,156 |
+| Model calls | 2,416 (of which 179 by research agents) |
+| Fresh input (new text read: messages, files, command output) | 9,563,478 |
+| Output (text and code written by the AI) | 1,650,302 |
+| Re-read from cache (the conversation so far, read again on every call) | 484,186,265 |
 
 ## Notes
 
