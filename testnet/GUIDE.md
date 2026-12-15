@@ -2,13 +2,38 @@
 
 | | |
 |---|---|
-| Status | **Running since Fri 2026-11-27 10:00 UTC** (chain started from genesis on time, ([start report](../updates/2026-11-27-testnet-chain-started.md))); merged mining switches on about **Tue 2026-12-01**, the start day the Sedra team announced on 2026-11-26 ([#13](https://github.com/necatgit/sedra-project/issues/13#issuecomment-7192048626)); the earlier chain start (same release, same heights) was decided by Nec on 2026-11-26 ([OVERVIEW.md](OVERVIEW.md) D4); the Sedra team agreed in writing on 2026-11-24 to SIP-0003 as it stands (Q51), and the fresh chain makes Q52 no longer a condition ([OVERVIEW.md](OVERVIEW.md) D4). Node release `0.2.0-testnet.1` published as a pre-release 2026-11-25. Seed and pool addresses in sections 1 and 7 (*2026-11-27, corrected the same day:* seed1 is `puddlepool.com:22211` and the pool `stratum+tcp://puddlepool.com:15555`; an earlier note here said seed1 would not be published and the pool address would follow later) |
+| Status | *Update 2026-12-16:* **running, merged mining active since 2026-12-01.** The two weeks SIP-0003 asks for ended 2026-12-15 and the [report](../research/0013-public-testnet-report.md) is published: not passed, because nobody outside this project ran a node or mined (criterion 7). The testnet keeps running, and outside participants are still wanted ([Quick join](#quick-join)). *Earlier status:* **Running since Fri 2026-11-27 10:00 UTC** (chain started from genesis on time, ([start report](../updates/2026-11-27-testnet-chain-started.md))); merged mining switches on about **Tue 2026-12-01**, the start day the Sedra team announced on 2026-11-26 ([#13](https://github.com/necatgit/sedra-project/issues/13#issuecomment-7192048626)); the earlier chain start (same release, same heights) was decided by Nec on 2026-11-26 ([OVERVIEW.md](OVERVIEW.md) D4); the Sedra team agreed in writing on 2026-11-24 to SIP-0003 as it stands (Q51), and the fresh chain makes Q52 no longer a condition ([OVERVIEW.md](OVERVIEW.md) D4). Node release `0.2.0-testnet.1` published as a pre-release 2026-11-25. Seed and pool addresses in sections 1 and 7 (*2026-11-27, corrected the same day:* seed1 is `puddlepool.com:22211` and the pool `stratum+tcp://puddlepool.com:15555`; an earlier note here said seed1 would not be published and the pool address would follow later) |
 | Process | [SIP-0003](../proposals/SIP-0003-public-testnet.md): what the testnet must show. [SIP-0001](../proposals/SIP-0001-merged-mining.md): the merged-mining rules being tested |
 | Questions, problems | GitHub issue in this repository, template "Testnet report" (section 8) |
 
 The testnet is a separate network where merged mining of Sedra with Kaspa runs in public before anyone decides about
 mainnet. You can run a node, mine natively or merged, use the wallet, and report what you see. **Testnet coins have no
 value and never will.** Never use a mainnet wallet, key or address on the testnet.
+
+## Quick join
+
+*Added 2026-12-16.* The short way in; each step points to the section with the details.
+
+1. **Mine, no node needed (fastest).** Point a Kaspa stratum miner (kHeavyHash) at
+   `stratum+tcp://puddlepool.com:15555` with user `kaspatest:YOUR_KASPA_TN10_ADDRESS.rig1` and password
+   `a=sedratest:YOUR_SEDRA_TESTNET_ADDRESS`. A CPU or one GPU at reduced intensity; **no Kaspa ASICs**. No Sedra
+   address yet? Leave the password out: the pool holds your Sedra share for your Kaspa address.
+   [Section 7](#7-mine-merged-kaspa-testnet-10-and-sedra-testnet-at-once).
+2. **Get the two addresses.**
+   - Sedra testnet: `sedrawallet create --testnet`, then `start-daemon` and `new-address` ([section 5](#5-wallet)).
+     The wallet needs a Sedra testnet node to talk to ([section 4](#4-run-a-node)), but the node does not have to be
+     synced first (**Verified** 2026-12-16: `new-address` gave a `sedratest:` address from a node started seconds
+     before, with no peers).
+   - Kaspa testnet-10: a Kaspa wallet in testnet-10 mode. Go `kaspawallet --testnet` (v0.12.23) needs a Kaspa
+     testnet-10 node to connect to (**Verified** 2026-12-16: without one its daemon stops). A Kaspa wallet that works
+     without your own node has not been tried here (**Unknown**); tell us in your report what worked for you.
+   - You need no coins to mine. To try sending, ask the faucet: an issue with the template "Testnet report", type
+     "faucet", and your `sedratest:` address ([section 5](#5-wallet)).
+3. **Run a node (optional).** Linux x86-64, about 2 CPU cores, 4 GB RAM, 20 GB disk. Download the release, verify the
+   checksums, start it with the two seeds: [section 3](#3-get-the-node), [section 4](#4-run-a-node).
+4. **Tell us.** Comment on [#13](https://github.com/necatgit/sedra-project/issues/13) or open an issue with the
+   template "Testnet report" ([section 8](#8-report-what-you-see)): what you ran and what you saw, including "it just
+   worked". A report from someone outside this project is what SIP-0003 criterion 7 needs.
 
 ## 1. The network at a glance
 
@@ -36,7 +61,8 @@ address prefix, and nodes reject a peer from another network in the handshake.
 3. **Activation** (about day 4): blocks proven by a Kaspa testnet-10 parent (merged-mined) become valid. Native mining
    continues. Old nodes reject the first merged-mined block and fall behind; that is expected and is one of the things
    the testnet shows.
-4. **At least two weeks after activation** of running, then a public report against SIP-0003's criteria.
+4. **At least two weeks after activation** of running, then a public report against SIP-0003's criteria. (*2026-12-16:*
+   the two weeks ended 2026-12-15; [report](../research/0013-public-testnet-report.md). The testnet keeps running.)
 
 ## 2. What you need
 
@@ -111,6 +137,9 @@ cat /tmp/sedra-check/nodes.csv
 ```
 
 `network` must be `sedra-testnet-10`, `is_synced` 1, and `virtual_daa_score` close to what the seed nodes show.
+(*Added 2026-12-16:* `sedra-testnet-monitor` and `sedra-testnet-miner` are not in the release archive, which holds
+only `kaspad`; they come from `contrib/testnet/build_tools.sh` in a sedra-rusty checkout of the release tag, see
+"Or build it" in section 3. Without them, compare your node's DAA score in its log with the status page.)
 The public status page, **https://testnet.puddlepool.com**, shows each monitored node with its software (the two Rust seeds, the unchanged Go control node
 that is expected to stop following at the activation) and the version it reports, its DAA score, the phase, a countdown to the
 announced chain start until the first block, the countdowns to the ban start and the activation (planned at one block
@@ -130,6 +159,11 @@ sedrawallet new-address --testnet -d 127.0.0.1:8182
 sedrawallet balance --testnet -d 127.0.0.1:8182
 sedrawallet send --testnet -d 127.0.0.1:8182 -t sedratest:... -v 10
 ```
+
+*Added 2026-12-16 (these commands run as written, checked against the release node in a fresh home directory):*
+`create` asks for a password and writes `~/.sedrawallet/sedra-testnet-10/keys.json`; keep the password, `send`
+asks for it. `start-daemon` needs your node from section 4 running, but not synced: `new-address` works at once.
+Building with Go 1.22 (Ubuntu 24.04's `golang-go`) works.
 
 Mined coins can be spent after 100 confirmations (coinbase maturity, as on mainnet).
 
@@ -202,7 +236,8 @@ the pool for your Kaspa address (*corrected 2026-12-02*: this said it went to th
 zkas-walletd in testnet mode; since the ZKas test chain is private, most testers leave this out.
 
 A Kaspa testnet-10 address comes from any Kaspa wallet in testnet mode (for example rusty-kaspa's `kaspa-wallet` with
-`network testnet-10`).
+`network testnet-10`). (*Note 2026-12-16:* that example has not been tried here (**Unknown**). Go `kaspawallet
+--testnet` v0.12.23 works but needs a Kaspa testnet-10 node to connect to (**Verified** 2026-12-16).)
 
 **Your own pool:** run a Kaspa testnet-10 node (upstream rusty-kaspa, the version Kaspa runs on testnet-10;
 `kaspad --testnet --netsuffix=10 --utxoindex`), a Sedra testnet node, and Miningcore from branch
@@ -242,7 +277,7 @@ merged-mined block. If you see anything else, report it.
 
 ## What this does NOT mean
 
-- The testnet chain is not running before Friday 2026-11-27 10:00 UTC. (*Corrected 2026-11-26 evening:* it said
+- The testnet chain is not running before Friday 2026-11-27 10:00 UTC. (*2026-12-16:* it has run since then.) (*Corrected 2026-11-26 evening:* it said
   "before Tuesday 2026-12-01"; the chain start moved so that merged mining is on by 12-01.) (*Corrected 2026-11-26:* this line said "no launch date is
   set ... starts after the Sedra team agrees (Q51, Q52)"; the team agreed on 2026-11-24 and announced the date on
   2026-11-26.)
