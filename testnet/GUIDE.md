@@ -118,6 +118,8 @@ bash contrib/testnet/build_tools.sh          # sedra-testnet-miner and sedra-tes
 ```
 
 Check the version: `kaspad --version` must print `0.2.0-testnet.1 (rusty-kaspa v1.0.1, commit <12 hex digits>)`.
+(*Added 2026-12-16:* in this release the command prints the version and then exits with code 1, so a script must check
+the text, not the exit code. Fixed in sedra-rusty `dev` (`df74fb6d`), not yet in a release.)
 The testnet release refuses to start without `--testnet`: it cannot run as a mainnet node by accident. For Sedra
 mainnet use a mainnet release (`sedra-v0.1.1`).
 
@@ -133,6 +135,14 @@ SEED1=$(getent ahostsv4 puddlepool.com | awk 'NR==1{print $1}')
 - `--addpeer` takes an IP address only, not a host name; the first line looks up seed1's address. (*Corrected
   2026-12-04:* the command here used `--addpeer=puddlepool.com:22211`, which the node refuses with
   `invalid IP address syntax`; found by the fresh-node check for SIP-0003 criterion 4.)
+- **`--addpeer` is needed** (*added 2026-12-16, after the first outside report on
+  [#13](https://github.com/necatgit/sedra-project/issues/13#issuecomment-7762988670)*): the testnet has no DNS seeders,
+  so a new node started without `--addpeer` finds no peers and waits. **Verified** 2026-12-16: the testnet seeder list
+  is empty in the release (sedra-rusty `consensus/core/src/config/params.rs:606@24511407`) and in Go sedrad v2.0.0
+  (`domain/dagconfig/params.go:367@4a1153d`), and the published `0.2.0-testnet.1` binary, started with an empty
+  data directory and neither `--addpeer` nor `--nodnsseed`, made no seeder query and had no connection after 90
+  seconds. `--nodnsseed` therefore changes nothing on the testnet. Keep `--addpeer` on restarts too: whether the
+  addresses a node has saved are enough was not tested.
 - `--appdir` keeps testnet data apart from anything else you run.
 - `--utxoindex` is needed for the wallet.
 - If your machine is reachable from the internet, open TCP 22211 so others can connect to you. Never open 22210.

@@ -257,8 +257,15 @@ designed; the problems found were in the pool and the hosts, not in the nodes.
   disk trim; the 12-12 stall, an automatic update restart; the 12-08 to 12-10 ZKas orphans, wrong verdicts after
   pruning.)
 - The pool's ZKas orphan count overstates real orphans by about 140,000 blocks (wrong verdicts, section 8).
-- From the first outside report (2026-12-16): peer discovery through the DNS seeder was not exercised (the reporter
-  used `--addpeer`), and `kaspad --version` prints the version but exits non-zero, which can trip setup scripts.
+- ~~From the first outside report (2026-12-16): peer discovery through the DNS seeder was not exercised (the reporter
+  used `--addpeer`), and `kaspad --version` prints the version but exits non-zero, which can trip setup scripts.~~
+  *Both answered 2026-12-16:*
+  - DNS seeder: the testnet has none, in the Rust and the Go node alike, so a new node needs `--addpeer`
+    (**Verified**; evidence in the [guide, section 4](../testnet/GUIDE.md#4-run-a-node)).
+  - `--version`: kaspad's argument handling exits 1 for everything the argument parser returns as an error, and that
+    includes `--version` and `--help`; upstream rusty-kaspa v1.0.1 has the same code (`kaspad/src/args.rs:393-401`).
+    Fixed with a test in sedra-rusty `dev` ([`df74fb6d`](https://github.com/necatgit/sedra-rusty/commit/df74fb6d));
+    `0.2.0-testnet.1` still exits 1, the next release carries the fix.
 - 167 CPU-miner submits during the 2026-12-01 activation check got no answer; the miner and pool logs of that day are
   gone (Inferred: in flight during the seed1 overload and the 09:50:21 disconnect).
 
