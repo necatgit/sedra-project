@@ -6,7 +6,7 @@ raw outputs in [research/archive/2026-12-15-0013-testnet-end-check-raw.md](archi
 
 | | |
 |---|---|
-| Status | **Final**, 2026-12-15 |
+| Status | **Final**, 2026-12-15; *corrected 2026-12-16 (criterion 7, see [Corrections](#corrections))* |
 | Issue | [#13](https://github.com/necatgit/sedra-project/issues/13) |
 | Criteria | SIP-0003 §3, the eight criteria the Sedra team accepted as a starting checklist (Q51), plus criterion 9 as a proposed addition (2026-11-25); the summary table quotes them word for word. Criterion 9 is shown as a proposed addition; whether it counts is the Sedra team's call |
 | Node release | sedra-rusty [`sedra-v0.2.0-testnet.1`](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0-testnet.1) (release commit `24511407`, signed tag; [SHA256SUMS](../release/v0.2.0-testnet.1-SHA256SUMS): archive `a32f8cd9…`, `kaspad` `c0e0d23d…`; rebuilt byte-identical on two machines) |
@@ -29,13 +29,17 @@ raw outputs in [research/archive/2026-12-15-0013-testnet-end-check-raw.md](archi
 | 4 | A node started from scratch after activation syncs, including the pruning proof with merged-mined headers. | PASS |
 | 5 | A pool pays both coins correctly (Kaspa testnet coins and Sedra testnet coins) and per-miner addresses work. | PASS (this project's own test miners) |
 | 6 | Wallets: the Go `sedrawallet` sends and receives (tested on devnet 2026-11-10, repeated here in public). | PASS |
-| 7 | At least one participant outside this project runs a node or mines, and reports what they saw. | FAIL |
+| 7 | At least one participant outside this project runs a node or mines, and reports what they saw. | ~~FAIL~~ **PASS, met 2026-12-16**, one day after the two-week window (corrected 2026-12-16, see 7) |
 | 8 | At least two weeks after activation without a consensus failure. Every problem found is fixed and re-tested. | PASS, with open items (no consensus failure in 14 days; three causes still Unknown, see 8) |
 | 9 | *Proposed addition (2026-11-25, Nec), not part of the eight criteria the Sedra team accepted:* one Kaspa testnet-10 coinbase carries both a ZKas and a Sedra commitment, as the mainnet pool would after activation. Both auxiliary chains accept blocks from the same parent work, neither commitment disturbs the other, and no share is credited twice. ZKas runs as a private test chain for the testnet pool only. Reason: this combination was never tested against real nodes (SIP-0001 §9, correction of 2026-11-25). | PASS (proposed addition, not one of the eight accepted criteria) |
 
-Overall: **NOT PASSED**, because criterion 7 failed (nobody outside the project took part), unless the Sedra team
-agrees otherwise. The consensus side (criteria 1-4, 6) behaved as designed; the problems found were in
-the pool and the hosts, not in the nodes.
+~~Overall: **NOT PASSED**, because criterion 7 failed (nobody outside the project took part), unless the Sedra team
+agrees otherwise.~~
+
+*Corrected 2026-12-16:* all eight accepted criteria are now met: criterion 7 on 2026-12-16, one day after the two
+weeks ended, and criterion 8 with open items. Overall: **PASSED, with criterion 7 met one day late.** Whether the late
+date counts is the Sedra team's call, as it is for criterion 9. The consensus side (criteria 1-4, 6) behaved as
+designed; the problems found were in the pool and the hosts, not in the nodes.
 
 ## 1. Activation without a split; ban start
 
@@ -168,7 +172,13 @@ the pool and the hosts, not in the nodes.
   (4 log entries); every block the pool found since 2026-12-01 was found by this project's miners' addresses. Discord
   and Telegram replies are not covered by this check.
 - The pool's own test miners (`.operator`, `.actcheck`, `.testminer`, `.noaux`) are this project's and do not count.
-- Result: FAIL.
+- Result at the end of the window: FAIL.
+- *Added 2026-12-16:* the first outside participant reported on #13 at 07:38 UTC
+  ([comment](https://github.com/necatgit/sedra-project/issues/13#issuecomment-7762988670), GitHub user Blocklechain):
+  they installed the published binary after checking its SHA256, synced fully from both seeds and followed the tip.
+  Both seeds' logs show one outside node, connected since 04:32 UTC; it is the only outside node since the launch (the
+  status page counts it under "Outside participation"; no IPs published). No outside miner yet. Result: **PASS**, one
+  day after the window.
 
 ## 8. Two weeks without a consensus failure; problems fixed and re-tested
 
@@ -234,7 +244,7 @@ the pool and the hosts, not in the nodes.
 
 ## Open items and things not shown
 
-- Nobody outside this project took part (criterion 7). All mining was this project's CPU miners; no real GPU miner was
+- ~~Nobody outside this project took part (criterion 7).~~ *Corrected 2026-12-16:* one outside node reported on 2026-12-16 (section 7); no outside miner took part. All mining was this project's CPU miners; no real GPU miner was
   tested at the pool, and pool share rejections after its swarm retarget were not re-checked with one.
 - Merged mining depended on a single pool run by this project; its outages (about 85 h without merged blocks) say
   nothing about the nodes but a lot about running a merged-mining pool.
@@ -247,19 +257,23 @@ the pool and the hosts, not in the nodes.
   disk trim; the 12-12 stall, an automatic update restart; the 12-08 to 12-10 ZKas orphans, wrong verdicts after
   pruning.)
 - The pool's ZKas orphan count overstates real orphans by about 140,000 blocks (wrong verdicts, section 8).
+- From the first outside report (2026-12-16): peer discovery through the DNS seeder was not exercised (the reporter
+  used `--addpeer`), and `kaspad --version` prints the version but exits non-zero, which can trip setup scripts.
 - 167 CPU-miner submits during the 2026-12-01 activation check got no answer; the miner and pool logs of that day are
   gone (Inferred: in flight during the seed1 overload and the 09:50:21 disconnect).
 
 ## Corrections
 
-None yet.
+- *2026-12-16:* criterion 7 changed from FAIL to PASS (met one day after the two-week window), and with it the overall
+  result, from NOT PASSED to PASSED with criterion 7 met one day late. Evidence: the report on
+  [#13](https://github.com/necatgit/sedra-project/issues/13#issuecomment-7762988670) and the seed logs (section 7).
 
 ## What this does NOT mean
 
 - Passing the testnet does not schedule merged mining on mainnet. A mainnet activation date is chosen with the Sedra
   team after this report (SIP-0001 §5), if at all.
 - It does not mean Sedra inherits Kaspa's security (SIP-0001 §2).
-- Testnet hashrate, pools and participants say little about who would merge-mine on mainnet; here there were none from
-  outside the project.
+- Testnet hashrate, pools and participants say little about who would merge-mine on mainnet; here one outside node and no
+  outside miners.
 - The pool problems found here were fixed in this project's testnet pool; they say nothing about other pools.
 - Testnet coins have no value.

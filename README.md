@@ -111,7 +111,10 @@ the security fixes from later Kaspa releases (#29) and passed a seven-day run ne
   [testnet report](research/0013-public-testnet-report.md) is published: not passed**, because nobody outside this
   project took part (criterion 7); no consensus failure was found, and merged mining stopped for about 85 h in total
   because of pool and host problems. Any next step is decided with the Sedra team. Latest summary:
-  [updates/2026-12-15-testnet-report.md](updates/2026-12-15-testnet-report.md).
+  [updates/2026-12-15-testnet-report.md](updates/2026-12-15-testnet-report.md). *Corrected 2026-12-16:* **criterion 7 is met, one day
+  after the window**: the first outside participant synced a node from both seeds and reported on #13, so the report
+  now reads **passed, with criterion 7 met one day late**; whether the late date counts is the Sedra team's call
+  ([post](updates/2026-12-16-criterion-7-met.md)).
 
 **Step 2, the merged-mining fork, is implemented and tested but not active anywhere** (M10, branch `m10-auxpow`,
 2026-11-10): the verifier, the proof as a header field, P2P and mining RPC, the activation gate (`never` on every

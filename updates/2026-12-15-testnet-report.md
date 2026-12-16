@@ -1,5 +1,9 @@
 # 2026-12-15: public testnet report, not passed (no outside participant)
 
+*Superseded 2026-12-16:* criterion 7 was met one day after the window, and the report is corrected to **passed, with
+criterion 7 met one day late**: [updates/2026-12-16-criterion-7-met.md](2026-12-16-criterion-7-met.md). This post stays
+as written on 2026-12-15.
+
 The two weeks after the merged-mining activation on the public testnet ended on 2026-12-15 at 08:56:26 UTC. The
 report is published: [research/0013-public-testnet-report.md](../research/0013-public-testnet-report.md) (#13).
 
