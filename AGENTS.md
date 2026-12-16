@@ -47,6 +47,7 @@ This project exists because communication around Sedra has been poor. Every publ
 | Formal consensus proposals | `proposals/SIP-NNNN-*.md` |
 | Dated progress posts | `updates/YYYY-MM-DD-*.md` |
 | Release checklists | `release/vX.Y.Z-checklist.md` |
+| Guides for mainnet operators and users | `docs/` (testnet guides stay in `testnet/`) |
 | Time per milestone and AI effort | `TIMELINE.md`, regenerated with `tools/update_timeline.py` together with every documentation update (it has a per-day table, so work between closed issues shows up too) |
 
 ## Keeping documentation current
