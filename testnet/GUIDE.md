@@ -157,6 +157,15 @@ announced chain start until the first block, the countdowns to the ban start and
 per second before the start, then estimated from the block rate of the last 30 minutes; no estimate while the chain stalls), native and merged-mined blocks, the SIP-0003 pass criteria and the recent blocks
 (`/status.json` for scripts). It is a TEST network page: the coins have no value.
 
+**Check the blocks yourself** (*added 2026-12-16*): the page counts outside participation (outside nodes on the seeds,
+outside miners at the pool, outside payout addresses; counts only, no addresses or IPs), and
+**https://testnet.puddlepool.com/blocks.html** shows every block the page lists, plus a search over the last 24 hours
+(paste a Kaspa, Sedra or ZKas hash). For a merged-mined block it shows the Kaspa parent with links to the public Kaspa
+testnet-10 explorer and API, and the `SDM1` (Sedra) and `ZKM1` (ZKas) commitments exactly as they appear in that Kaspa
+block's coinbase payload. To check one: open the Kaspa block (or `https://api-tn10.kaspa.org/blocks/<hash>?includeTransactions=true`),
+take the first transaction's `payload`, convert it from hex to text, and find the same `SDM1…`/`ZKM1…` string. The page's
+own "How to check" section has the steps.
+
 ## 5. Wallet
 
 The wallet is Sedra's Go `sedrawallet` from sedrad v2.0.0 (unchanged; it works against the Rust node). Build it from
