@@ -47,7 +47,7 @@ supply and the block rate (SIP-0001 §4.8). There is no new coin, no swap and no
 | When | What |
 |---|---|
 | To be announced | `<RELEASE>` is published: signed tag, checksums, build instructions ([#16](https://github.com/necatgit/sedra-project/issues/16)) |
-| At least two weeks before `<ACTIVATION>` | The activation is announced with DAA score, expected date, release and this guide ([#15](https://github.com/necatgit/sedra-project/issues/15)). Operators upgrade; upgraded and old nodes run side by side on the same chain |
+| At least 15 days before `<ACTIVATION>` | The activation is announced with DAA score, expected date, release and this guide ([#15](https://github.com/necatgit/sedra-project/issues/15)). Operators upgrade; upgraded and old nodes run side by side on the same chain |
 | `<DEADLINE>` | Last moment to upgrade. From here a Sedra block whose own coinbase carries a merged-mining commitment is invalid (SIP-0001 §4.5). Old nodes do not know this rule |
 | `<ACTIVATION>` | Merged-mined blocks become valid. Native mining continues |
 | Soon after | First merged-mined block; its hash is published as `<CHECK_BLOCK>`. Old nodes stop here. On the testnet this took 34 minutes |
