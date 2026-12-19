@@ -6,9 +6,9 @@ raw outputs in [research/archive/2026-12-15-0013-testnet-end-check-raw.md](archi
 
 | | |
 |---|---|
-| Status | **Final**, 2026-12-15; *corrected 2026-12-16 (criterion 7, see [Corrections](#corrections))* |
+| Status | **Final**, 2026-12-15; *corrected 2026-12-16 (criterion 7, see [Corrections](#corrections))*; **accepted by the Sedra team 2026-12-19: the testnet counts as passed** ([Summary](#summary)) |
 | Issue | [#13](https://github.com/necatgit/sedra-project/issues/13) |
-| Criteria | SIP-0003 §3, the eight criteria the Sedra team accepted as a starting checklist (Q51), plus criterion 9 as a proposed addition (2026-11-25); the summary table quotes them word for word. Criterion 9 is shown as a proposed addition; whether it counts is the Sedra team's call |
+| Criteria | SIP-0003 §3, the eight criteria the Sedra team accepted as a starting checklist (Q51), plus criterion 9 as a proposed addition (2026-11-25); the summary table quotes them word for word. *Update 2026-12-19:* the Sedra team counts criterion 9 as a pass criterion. Criterion 9 is shown as a proposed addition; whether it counts is the Sedra team's call |
 | Node release | sedra-rusty [`sedra-v0.2.0-testnet.1`](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0-testnet.1) (release commit `24511407`, signed tag; [SHA256SUMS](../release/v0.2.0-testnet.1-SHA256SUMS): archive `a32f8cd9…`, `kaspad` `c0e0d23d…`; rebuilt byte-identical on two machines) |
 | Pool | Miningcore branch `sedra-merged-mining`: `0609e26d` at activation; `9b2a546d` from 2026-12-02 21:09 UTC; `6367c829` from 2026-12-14 12:34 UTC; `4e8f0e60` from 2026-12-14 15:06 UTC. Public endpoint `stratum+tcp://puddlepool.com:15555` |
 | Parent network | Kaspa testnet-10 (one upstream rusty-kaspa node run by this project, `kaspad 2.1.0` on 2026-12-15) |
@@ -40,6 +40,10 @@ agrees otherwise.~~
 weeks ended, and criterion 8 with open items. Overall: **PASSED, with criterion 7 met one day late.** Whether the late
 date counts is the Sedra team's call, as it is for criterion 9. The consensus side (criteria 1-4, 6) behaved as
 designed; the problems found were in the pool and the hosts, not in the nodes.
+
+*Update 2026-12-19:* the Sedra team accepted the late date for criterion 7 and counts criterion 9 as a pass criterion,
+so the testnet counts as **passed**. The team notes that this concerns the result only: it does not set a mainnet
+activation date, which this project and the Sedra team agree together.
 
 ## 1. Activation without a split; ban start
 
@@ -278,7 +282,7 @@ designed; the problems found were in the pool and the hosts, not in the nodes.
 ## What this does NOT mean
 
 - Passing the testnet does not schedule merged mining on mainnet. A mainnet activation date is chosen with the Sedra
-  team after this report (SIP-0001 §5), if at all.
+  team after this report (SIP-0001 §5), if at all. *(2026-12-19: the date is being discussed with the Sedra team; none is set.)*
 - It does not mean Sedra inherits Kaspa's security (SIP-0001 §2).
 - Testnet hashrate, pools and participants say little about who would merge-mine on mainnet; here one outside node and no
   outside miners.

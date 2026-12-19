@@ -114,7 +114,9 @@ the security fixes from later Kaspa releases (#29) and passed a seven-day run ne
   [updates/2026-12-15-testnet-report.md](updates/2026-12-15-testnet-report.md). *Corrected 2026-12-16:* **criterion 7 is met, one day
   after the window**: the first outside participant synced a node from both seeds and reported on #13, so the report
   now reads **passed, with criterion 7 met one day late**; whether the late date counts is the Sedra team's call
-  ([post](updates/2026-12-16-criterion-7-met.md)).
+  ([post](updates/2026-12-16-criterion-7-met.md)). *Update 2026-12-19:* **the Sedra team accepted the result: the testnet counts
+  as passed**, criterion 9 included; no mainnet activation date is set yet, it is agreed with the team
+  ([post](updates/2026-12-19-testnet-accepted.md)).
 
 **Step 2, the merged-mining fork, is implemented and tested but not active anywhere** (M10, branch `m10-auxpow`,
 2026-11-10): the verifier, the proof as a header field, P2P and mining RPC, the activation gate (`never` on every
