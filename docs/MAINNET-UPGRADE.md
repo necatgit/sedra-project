@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **DRAFT, 2026-12-16. Nothing is scheduled and there is nothing to install yet.** The release this guide describes does not exist, and no activation date is agreed |
+| Status | **DRAFT, 2026-12-16. Nothing is scheduled and there is nothing to install yet.** The release this guide describes is not published, and no activation date is agreed. *Updated 2026-12-20:* the release is being prepared (sedra-rusty branch `release-0.2.0`, activation score not set; [checklist](../release/v0.2.0-checklist.md)); the switch from `sedrad` 2.0.0 in sections 1.3, 1.4 and 1.7 was rehearsed on an isolated local network |
 | Issue | [#31](https://github.com/necatgit/sedra-project/issues/31) |
 | Rules | [SIP-0001](../proposals/SIP-0001-merged-mining.md) (merged mining, a hard fork). Tested on the public testnet: [report](../research/0013-public-testnet-report.md) |
 | Built from | the testnet [participant guide](../testnet/GUIDE.md) and [runbook](../testnet/RUNBOOK.md) |
@@ -90,9 +90,9 @@ sha256sum -c SHA256SUMS                           # archive and kaspad
 ./sedra-rusty-<RELEASE>-linux-amd64/kaspad --version
 ```
 
-The binary is called `kaspad`, its upstream name. `--version` prints `kaspad <RELEASE> (rusty-kaspa v1.0.1, commit …)`.
-In the releases so far (up to `0.2.0-testnet.1`) it then exits with code 1, which is not an error but can stop an install
-script. A fix is in preparation.
+The binary is called `kaspad`, its upstream name. `--version` prints `kaspad <RELEASE> (rusty-kaspa v1.0.1, commit …)`
+and exits with code 0 (**Verified** 2026-12-20 on a build of the release branch). Older releases, up to
+`0.2.0-testnet.1`, exit with code 1 after printing; that is not an error.
 
 Checksums show that the download is intact. The signed tag shows who made the release (fingerprint
 `SHA256:Eh/4CtYZPvHjYldtNexGX4RLCsz/Mi5MsBZDLKTRvUc`, also on <https://puddlepool.com/keys.html>):
@@ -173,9 +173,21 @@ journalctl -u sedra-rusty -f
 
 If it finds no peers, add `--addpeer=<IP>:22111` with addresses from `<PEERS>`. Only IP addresses work, not host names.
 
-**Without downtime:** run the new node next to the old one on other ports first
-(`--listen=0.0.0.0:23111 --rpclisten=127.0.0.1:23110`). When it is synced, stop the Go node, change the new node to the
-normal ports and restart it.
+**Almost without downtime:** run the new node next to the old one on other ports first
+(`--listen=0.0.0.0:23111 --rpclisten=127.0.0.1:23110` in `ExecStart`). It is synced when
+`sedractl -a -s 127.0.0.1:23110 GetInfo` shows `"isSynced": true` and `GetBlockDagInfo` shows the same
+`virtualDaaScore` as the Go node. Then:
+
+```
+sudo systemctl disable --now sedrad                # the Go node
+sudoedit /etc/systemd/system/sedra-rusty.service   # back to --listen=0.0.0.0:22111 --rpclisten=127.0.0.1:22110
+sudo systemctl daemon-reload
+sudo systemctl restart sedra-rusty
+sedractl -a -s 127.0.0.1:22110 GetBlockDagInfo     # same virtualDaaScore as before
+```
+
+The node keeps its data across the restart. RPC on 22110 is gone for a few seconds (5 seconds in the rehearsal,
+2026-12-20), so software that uses it should retry.
 
 ### 1.5 Ports and firewall
 
@@ -207,6 +219,9 @@ sedractl -a -s 127.0.0.1:22110 GetBlockDagInfo    # "networkName": "sedra-mainne
 ```
 
 The Sedra release is in the first log line (`sedra-rusty <RELEASE>`) and in `kaspad --version`, not in `serverVersion`.
+
+To compare a Rust node with a Go node, use `virtualDaaScore` and the tip hashes. `blockCount` is counted differently:
+on the same chain the Go node showed 19,746 and the Rust node 13,614 (rehearsal 2026-12-20).
 
 **Right chain after activation:** ask your node for the published block soon after activation, before pruning removes its
 content (about two days):
