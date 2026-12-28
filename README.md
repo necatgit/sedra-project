@@ -93,7 +93,7 @@ the security fixes from later Kaspa releases (#29) and passed a seven-day run ne
   only). Signed tags, and the same bytes rebuilt on two machines; how to check: `docs/RELEASE.md` in sedra-rusty.
 - **Public node:** P2P only, running since 2026-11-14; outside nodes have connected to it since 2026-11-15. It runs on the same physical host
   as Nec's pool PuddlePool, so it is an independent node but not independent hardware. Since 2026-12-23 this project's
-  **main public node** runs on separate hardware, the rented testnet server: `62.83.121.25:22111`, sedra-rusty 0.1.1
+  **main public node** runs on separate hardware, the rented testnet server: `62.83.121.25:22111`, sedra-rusty 0.2.0 since 2026-12-28
   ([SIP-0002](proposals/SIP-0002-network-resilience.md) Stage 1, #30; SIP-0002 is a staged draft since 2026-11-25).
 - **Security advisory for Sedra node operators** (published 2026-11-21): sedrad v2.0.0 nodes with the RPC or P2P port
   open to the internet can be frozen or crashed from outside; no fixed release yet. Protection steps:
