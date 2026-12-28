@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Final, 2026-12-28.** [sedra-rusty 0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) is published. Merged mining activates at DAA score **67,155,000** (about 2027-01-14 12:03 UTC); **every node must run 0.2.0 before DAA score 66,982,200** (about 2027-01-12 12:00 UTC). Checklist and evidence: [release/v0.2.0-checklist.md](../release/v0.2.0-checklist.md) |
+| Status | **Final, 2026-12-28; release updated to 0.2.1 on 2026-12-29.** [sedra-rusty 0.2.1](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.1) is published (maintenance release, same activation as 0.2.0). Merged mining activates at DAA score **67,155,000** (about 2027-01-14 12:03 UTC); **every node must run 0.2.0 or later before DAA score 66,982,200** (about 2027-01-12 12:00 UTC). Checklist and evidence: [release/v0.2.0-checklist.md](../release/v0.2.0-checklist.md) |
 | Issue | [#31](https://github.com/necatgit/sedra-project/issues/31) |
 | Rules | [SIP-0001](../proposals/SIP-0001-merged-mining.md) (merged mining, a hard fork). Tested on the public testnet: [report](../research/0013-public-testnet-report.md) |
 | Built from | the testnet [participant guide](../testnet/GUIDE.md) and [runbook](../testnet/RUNBOOK.md) |
@@ -16,7 +16,7 @@ These names are used below. Agreed by the Sedra team and this project; published
 
 | Placeholder | Meaning | Value |
 |---|---|---|
-| `<RELEASE>` | the sedra-rusty mainnet release with merged mining | [0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) |
+| `<RELEASE>` | the sedra-rusty mainnet release with merged mining | [0.2.1](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.1). [0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) stays valid for the activation; 0.2.1 is recommended. From 0.2.0, replace the binary and restart: same database, no new sync |
 | `<ACTIVATION>` | DAA score at which merged mining activates, and its expected date | **67,155,000**, about 2027-01-14 12:03 UTC |
 | `<DEADLINE>` | `<ACTIVATION>` - 172,800, about two days earlier. **Every node must be upgraded by then** | **66,982,200**, about 2027-01-12 12:00 UTC |
 | `<PEERS>` | IP addresses of public upgraded nodes | `62.83.121.25` (port 22111) |
@@ -46,7 +46,7 @@ supply and the block rate (SIP-0001 §4.8). There is no new coin, no swap and no
 
 | When | What |
 |---|---|
-| 2026-12-28 | `<RELEASE>` is published: signed tag, checksums, build instructions ([#16](https://github.com/necatgit/sedra-project/issues/16)) |
+| 2026-12-28 | 0.2.0 is published, and the maintenance release 0.2.1 the same day: signed tags, checksums, build instructions ([#16](https://github.com/necatgit/sedra-project/issues/16)) |
 | At least 15 days before `<ACTIVATION>` | The activation is announced with DAA score, expected date, release and this guide ([#15](https://github.com/necatgit/sedra-project/issues/15)). Operators upgrade; upgraded and old nodes run side by side on the same chain |
 | `<DEADLINE>` | Last moment to upgrade. From here a Sedra block whose own coinbase carries a merged-mining commitment is invalid (SIP-0001 §4.5). Old nodes do not know this rule |
 | `<ACTIVATION>` | Merged-mined blocks become valid. Native mining continues |

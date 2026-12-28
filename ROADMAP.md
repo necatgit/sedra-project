@@ -74,7 +74,7 @@ Step 2: the merged-mining hard fork.
 ## Phase 4: Mainnet activation
 
 - [x] Announce the activation point, agreed jointly with the Sedra team, with notice as short as the operators can safely upgrade (#15; decided 2026-11-09, Q33): agreed 2026-12-19, announced 2026-12-28: activation at DAA score 67,155,000 (about 2027-01-14 12:03 UTC), ban start 66,982,200
-- [x] Release with checksums and build instructions (#16): [sedra-rusty 0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) published 2026-12-28, signed tag, identical builds on two machines, [checklist](release/v0.2.0-checklist.md)
+- [x] Release with checksums and build instructions (#16): [sedra-rusty 0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) published 2026-12-28, signed tag, identical builds on two machines, [checklist](release/v0.2.0-checklist.md); maintenance release [0.2.1](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.1) published 2026-12-28, no consensus change ([notes](release/v0.2.1-notes.md))
 - [x] [Mainnet upgrade guide](docs/MAINNET-UPGRADE.md): moving from the Go node (`sedrad` 2.0.0) to the Rust node, with a section each for node runners (including seeders), pools, exchanges and explorers, and wallet users; built from the testnet [participant guide](testnet/GUIDE.md) and [runbook](testnet/RUNBOOK.md), written after the testnet report and published before the activation is announced (#31; added 2026-12-15; draft 2026-12-16; **final 2026-12-28** with the release and both scores)
 - [ ] Track upgrade status of pools, exchanges and explorers publicly (#17)
 - [ ] Activation and follow-up (#18)

@@ -87,7 +87,9 @@ the security fixes from later Kaspa releases (#29) and passed a seven-day run ne
 
 - **Mainnet merged mining is scheduled** (2026-12-28): [sedra-rusty 0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) activates merged
   mining with Kaspa at DAA score **67,155,000** (about 2027-01-14 12:03 UTC). **Every Sedra node must run 0.2.0
-  before DAA score 66,982,200** (about 2027-01-12 12:00 UTC): [upgrade guide](docs/MAINNET-UPGRADE.md).
+  or later before DAA score 66,982,200** (about 2027-01-12 12:00 UTC): [upgrade guide](docs/MAINNET-UPGRADE.md).
+- **Latest release:** [sedra-rusty 0.2.1](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.1) (2026-12-28), a maintenance release with mempool and
+  peer-to-peer fixes and no consensus change; recommended for every node, 0.2.0 stays valid ([notes](release/v0.2.1-notes.md)).
 - **Releases:** [sedra-rusty v0.1.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.1.0) (2026-11-14)
   and [v0.1.1](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.1.1) (tagged 2026-11-14, release published 2026-11-15, docs and build script
   only). Signed tags, and the same bytes rebuilt on two machines; how to check: `docs/RELEASE.md` in sedra-rusty.

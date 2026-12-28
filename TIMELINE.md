@@ -2,7 +2,7 @@
 
 How long each step took from the start of the project, and how much AI work went into it. Regenerated with `python tools/update_timeline.py <transcripts>`; see the notes at the end for what the numbers mean.
 
-**Project start:** 2026-11-05 07:19 UTC (first message of the session in which the project began). **Last update:** 2026-12-28 08:42 UTC.
+**Project start:** 2026-11-05 07:19 UTC (first message of the session in which the project began). **Last update:** 2026-12-28 23:56 UTC.
 
 ## Milestones and closed issues
 
@@ -27,6 +27,7 @@ How long each step took from the start of the project, and how much AI work went
 | 2026-11-14 10:47 | 219 h 28 min | #28 M9: Seven-day soak next to Go nodes | 0 | 0 k / 0 k |
 | 2026-11-16 08:30 | 265 h 11 min | #29 Security back-ports from later rusty-kaspa releases (Q31) | 0 | 0 k / 0 k |
 | 2026-11-25 13:46 | 486 h 27 min | #7 Contact the Sedra owner | 0 | 0 k / 0 k |
+| 2026-12-28 08:55 | 1273 h 36 min | #16 Mainnet release with checksums and build instructions | 0 | 0 k / 0 k |
 
 A phase counts **all** AI work between two closed issues, not only the issue in that row. For example, the first row includes the project setup (repository, rules, identity), and the M2 row includes setting up the test VM, the build fix for GCC 15 and the coverage measurement. Several issues closed in the same minute share one phase; their AI effort is counted on the first of them.
 
