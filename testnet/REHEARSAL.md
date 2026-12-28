@@ -102,6 +102,11 @@ Not used for any of it: the public mainnet Rust node itself (VM 204 only hosts t
   proof; block IBD ran about 11:48-12:10 UTC ("IBD with peer 157.90.7.39:16211 completed successfully" at 12:10 UTC, then
   blocks via relay). Measured every two minutes during the sync: disk 40% to 48% of 146 GB (66 GB used at the end),
   kaspad RSS 5.5-6.4 GB, never near the 10 GB cap. **Verified** 2026-11-25.
+- *Update 2026-12-28:* upgraded to upstream rusty-kaspa **v2.3.0** (tag commit `2607c462`, built from source, binary sha256
+  `c396d3cf…`). v2.3.0 rebuilds the UTXO index on its first start, before RPC and P2P open: 44 min 44 s here for a 16 GB
+  index. Without `--yes` it asks first and exits when nobody answers. Never start v2.1.0 on an index built by v2.3.0: it
+  accepts the new format without a warning. **Verified** 2026-12-28: in sync 21:03 UTC, the testnet pool mines on it and
+  its next two KAS payout runs reached the miners' addresses.
 
 ### 2.7 Private ZKas test node on VM 206 (D11, 2026-11-25)
 

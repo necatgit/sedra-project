@@ -26,9 +26,9 @@ value and never will.** Never use a mainnet wallet, key or address on the testne
      before, with no peers).
    - Kaspa testnet-10, no node needed: rusty-kaspa's `kaspa-wallet`. Build it with Rust and the packages from
      [section 3](#3-get-the-node) (**Inferred**: the same build tools as the node; the test machine had them all
-     already). It took about 3 minutes on 8 threads:
+     already). Kaspa v2.3.0 needs Rust 1.95 or newer. It took about 3 minutes on 8 threads (v2.1.0):
      ```
-     git clone --depth 1 -b v2.1.0 https://github.com/kaspanet/rusty-kaspa && cd rusty-kaspa
+     git clone --depth 1 -b v2.3.0 https://github.com/kaspanet/rusty-kaspa && cd rusty-kaspa
      cargo build --release --bin kaspa-wallet
      ./target/release/kaspa-wallet
      ```
@@ -36,7 +36,7 @@ value and never will.** Never use a mainnet wallet, key or address on the testne
      optional ones; choose a password and write down the mnemonic). It prints your `kaspatest:` deposit address;
      `address` shows it again later. (*Updated 2026-12-16:* this said a route without your own node was **Unknown**;
      **Verified** the same day with v2.1.0 and no Kaspa node anywhere: the wallet showed "not connected" throughout
-     and still printed the address.) Go `kaspawallet --testnet` (v0.12.23) works too but needs a Kaspa testnet-10
+     and still printed the address. *Updated 2026-12-28:* the same steps **Verified** with v2.3.0.) Go `kaspawallet --testnet` (v0.12.23) works too but needs a Kaspa testnet-10
      node to connect to (**Verified** 2026-12-16: without one its daemon stops).
    - You need no coins to mine. To try sending, ask the faucet: an issue with the template "Testnet report", type
      "faucet", and your `sedratest:` address ([section 5](#5-wallet)).
@@ -269,7 +269,7 @@ A Kaspa testnet-10 address comes from any Kaspa wallet in testnet mode (for exam
 `network testnet-10`). (*Note 2026-12-16:* that example has not been tried here (**Unknown**). Go `kaspawallet
 --testnet` v0.12.23 works but needs a Kaspa testnet-10 node to connect to (**Verified** 2026-12-16).) (*Update
 2026-12-16, later:* `kaspa-wallet` v2.1.0 built from source **Verified**: it gives a `kaspatest:` address with no
-node at all; steps in [Quick join](#quick-join).)
+node at all; steps in [Quick join](#quick-join). *Update 2026-12-28:* the same with v2.3.0, **Verified**.)
 
 **Your own pool:** run a Kaspa testnet-10 node (upstream rusty-kaspa, the version Kaspa runs on testnet-10;
 `kaspad --testnet --netsuffix=10 --utxoindex`), a Sedra testnet node, and Miningcore from branch
