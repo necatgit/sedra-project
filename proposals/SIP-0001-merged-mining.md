@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft, open for public comment** (since 2026-11-09); reviewed by Nec 2026-11-09 (Q20, Q22, Q25, Q33 decided). Not final, not scheduled, not agreed with the Sedra team |
+| Status | **Agreed with the Sedra team (2026-12-19) and scheduled on mainnet**: activation at DAA score 67,155,000 (about 2027-01-14 12:00 UTC), every node on [sedra-rusty 0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) before DAA score 66,982,200 (about 2027-01-12). Public comment since 2026-11-09; reviewed by Nec 2026-11-09 (Q20, Q22, Q25, Q33 decided). *Status updated 2026-12-28* |
 | Author | Nec |
 | Created | 2026-11-05 |
 | Type | Consensus (hard fork) |
@@ -201,6 +201,9 @@ mined blocks remain valid on both sides until the first merged-mined block appea
 
 ## 9. Reference implementation and tests
 
+*Updated 2026-12-28:* released as [sedra-rusty 0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) with the mainnet activation at DAA score
+67,155,000. The text below describes the state of 2026-11-10.
+
 Written and tested (2026-11-10), **not active**: branch `m10-auxpow` of the Rust node (`necatgit/sedra-rusty`, #10, #11,
 public from the step-1 release). The activation point is `never` on every network, so the code changes nothing until
 a value is agreed (section 5). Every rule has a test that feeds it input breaking that rule; the validation rules
@@ -244,15 +247,12 @@ Tracked in [QUESTIONS.md](../QUESTIONS.md) under the IDs in brackets.
    jsmining only.
 5. ~~How are the activation DAA score and notice period decided?~~ Decided 2026-11-09 (Q33): jointly with the Sedra
    team after the public testnet, with notice as short as the few operators can safely upgrade (section 5).
-6. Does the Sedra team support this proposal? (Q3) Their letter of 2026-11-07: open to merged mining on condition of
-   a public testnet, a written proposal and an activation date announced well in advance; against a fork soon after
-   the relaunch. Not agreed yet.
+6. ~~Does the Sedra team support this proposal?~~ (Q3) Yes: the team accepted the public testnet and agreed the
+   activation date on 2026-12-19.
 
 ## What this does NOT mean
 
-- It does not mean merged mining will happen, or when. Nothing is scheduled.
-- It does not mean the Sedra team has agreed. They are open to it on conditions (letter of 2026-11-07); nothing is
-  agreed.
+- It does not mean any pool, exchange or explorer has promised to upgrade or to merge-mine.
 - It does not mean Sedra would inherit Kaspa's security.
 - It does not change emission or supply, and it does not create coins for the author.
 - It says nothing about prices, listings or adoption.
