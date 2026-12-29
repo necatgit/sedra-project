@@ -200,6 +200,9 @@ its own Kaspa address `kaspatest:qr0pdf5tzvursf3c0h0yf8jfmkanqyssrfvt03kc46dpe66
 the pool for its Kaspa address (`unclaimed_aux_rewards`, 14,599.44 SDR by 21:40 UTC), as GUIDE §7 says. Ours as well,
 never counted for criterion 7.
 
+*Added 2026-12-29:* the second and third operator miners (`.testminer`, `.noaux`) were stopped on 2026-12-29 20:11 UTC;
+their payout checks ended on 2026-12-02. The first one (`.operator`) keeps mining.
+
 *Added 2026-12-02:* the private ZKas node (`--outpeers=0`) always reported "not synced": zkas-rusty counts a
 Testnet-type node as synced only with a peer, and Miningcore pauses block classification on that flag, so no testnet
 ZKas block had been classified since 2026-11-27. A second node on the same host, `zkas-testnet-peer.service`, connects
