@@ -35,6 +35,11 @@ valid. Older nodes reject those blocks and stop following the chain.
 | [Exchange, explorer, payment service](#3-exchanges-explorers-and-services) | Upgrade the node before `<DEADLINE>`, otherwise deposits, withdrawals and lookups stop |
 | [Wallet user](#4-wallet-users) | Nothing, unless you run your own node |
 
+**Do I need a Kaspa node too?** No, not to follow the Sedra chain. The new node replaces `sedrad`, and one node is enough
+for exchanges, explorers, node runners and pools that mine only Sedra. Its program file is called `kaspad` because it is
+built from Kaspa's software, but it runs the Sedra network. Only pools that merge-mine also need a Kaspa node
+([section 2.2](#22-optional-merge-mine-sedra-with-kaspa)).
+
 **sedra-rusty 0.1.0 and 0.1.1 must be upgraded too.** They are Rust nodes, but they do not contain merged mining and
 reject merged-mined blocks like the Go node does (**Verified** in the two-node test,
 [ROADMAP](../ROADMAP.md) M10 step 5b).
